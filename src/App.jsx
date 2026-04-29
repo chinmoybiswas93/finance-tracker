@@ -29,7 +29,7 @@ function App() {
       <Summary transactions={transactions} />
       <TransactionForm onAdd={handleAdd} />
       <TransactionList transactions={transactions} />
-    </div>
+     </div>
   );
 }
 

@@ -16,15 +16,19 @@ There is no test suite configured.
 
 ## Architecture
 
-This is a React 19 + Vite single-page app. All application logic lives in one file: `src/App.jsx`. There are no sub-components, routing, state management library, or backend — state is held in-memory via `useState` and resets on page refresh.
+This is a React 19 + Vite single-page app with no routing, state management library, or backend — state is held in-memory via `useState` and resets on page refresh.
+
+**Component structure:**
+- `App.jsx` — holds `transactions` array state and `handleAdd` callback; renders the three child components.
+- `Summary.jsx` — receives `transactions`, computes and displays income/expense/balance totals.
+- `TransactionForm.jsx` — owns its own form state; calls `onAdd(transaction)` prop on submit.
+- `TransactionList.jsx` — receives `transactions`, owns filter state (`filterType`, `filterCategory`).
 
 **Transaction data shape:**
 ```js
-{ id: number, description: string, amount: string, type: "income"|"expense", category: string, date: "YYYY-MM-DD" }
+{ id: number, description: string, amount: number, type: "income"|"expense", category: string, date: "YYYY-MM-DD" }
 ```
 
-**Known bug (intentional, for course exercises):** `amount` is stored as a string from the form input. The `totalIncome` / `totalExpenses` `reduce` calls use `sum + t.amount`, which concatenates strings instead of summing numbers. Fix requires parsing `amount` to a number (e.g. `parseFloat(t.amount)`) either at entry time or in the reduce.
+**Categories** (hardcoded in `TransactionForm` and `TransactionList`): `food`, `housing`, `utilities`, `transport`, `entertainment`, `salary`, `other`.
 
-**Categories** (hardcoded array): `food`, `housing`, `utilities`, `transport`, `entertainment`, `salary`, `other`.
-
-Styles are in `src/App.css`. The `.delete-btn` class is defined but the delete feature is not yet implemented in the JSX.
+Styles are in `src/App.css`. The `.delete-btn` class is defined but the delete feature is not yet implemented.
