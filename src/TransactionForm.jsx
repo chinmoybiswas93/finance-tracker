@@ -4,9 +4,9 @@ const categories = ["food", "housing", "utilities", "transport", "entertainment"
 
 function TransactionForm({ onAdd }) {
   const [description, setDescription] = useState("");
-  const [amount, setAmount] = useState("");
-  const [type, setType] = useState("expense");
-  const [category, setCategory] = useState("food");
+  const [amount, setAmount]           = useState("");
+  const [type, setType]               = useState("expense");
+  const [category, setCategory]       = useState("food");
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -29,30 +29,70 @@ function TransactionForm({ onAdd }) {
 
   return (
     <div className="add-transaction">
-      <h2>Add Transaction</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-        <input
-          type="number"
-          placeholder="Amount"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-        />
-        <select value={type} onChange={(e) => setType(e.target.value)}>
-          <option value="income">Income</option>
-          <option value="expense">Expense</option>
-        </select>
-        <select value={category} onChange={(e) => setCategory(e.target.value)}>
-          {categories.map(cat => (
-            <option key={cat} value={cat}>{cat}</option>
-          ))}
-        </select>
-        <button type="submit">Add</button>
+      <div className="section-header">
+        <div className="section-dot" />
+        <h2 className="section-title">Add Transaction</h2>
+      </div>
+
+      <form onSubmit={handleSubmit} className="form-grid">
+        <div className="form-field">
+          <label className="form-label">Description</label>
+          <input
+            type="text"
+            className="form-input"
+            placeholder="e.g. Monthly groceries"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+        </div>
+
+        <div className="form-field">
+          <label className="form-label">Amount</label>
+          <input
+            type="number"
+            className="form-input"
+            placeholder="0.00"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            min="0"
+            step="0.01"
+          />
+        </div>
+
+        <div className="form-field">
+          <label className="form-label">Type</label>
+          <div className="type-toggle">
+            <button
+              type="button"
+              className={`type-btn ${type === 'income' ? 'active-income' : ''}`}
+              onClick={() => setType('income')}
+            >
+              ↑ Income
+            </button>
+            <button
+              type="button"
+              className={`type-btn ${type === 'expense' ? 'active-expense' : ''}`}
+              onClick={() => setType('expense')}
+            >
+              ↓ Expense
+            </button>
+          </div>
+        </div>
+
+        <div className="form-field">
+          <label className="form-label">Category</label>
+          <select
+            className="form-input"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            {categories.map(cat => (
+              <option key={cat} value={cat}>{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
+            ))}
+          </select>
+        </div>
+
+        <button type="submit" className="submit-btn">Add Transaction</button>
       </form>
     </div>
   );
